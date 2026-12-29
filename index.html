@@ -29,6 +29,21 @@ nav .navurgent:hover,nav .navurgent:focus-visible{background:#991b1b;color:#fff;
 .media-card audio{width:100%;max-width:100%;display:block}
 .business-phone{display:inline-flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:1px;text-decoration:none;color:var(--navy);border:1px solid #dbe3eb;border-radius:8px;padding:8px 12px;min-height:44px;white-space:nowrap}.business-phone span{font-size:12px;color:var(--muted)}.business-phone strong{font-size:19px;letter-spacing:.015em}.business-phone:hover,.business-phone:focus-visible{border-color:var(--orange);color:#a6400c}@media(max-width:740px){header .business-phone{order:-1;width:100%;align-items:center;flex-direction:row;gap:10px;justify-content:center;padding:8px 10px}}
 .urgent-contact{padding:16px;border:1px solid #ccd8e3;border-radius:9px;background:#f6f8fa;margin:0 0 18px}.urgent-contact p{margin:0 0 .5rem}.urgent-contact .help{margin:.6rem 0 0}.urgent-call{font-size:19px;font-weight:800}.footer-phone a{font-size:19px;font-weight:750;text-underline-offset:4px}
+#missionLauncher{position:fixed;inset-inline-end:18px;bottom:18px;background:#0b1930;color:#fff;border:2px solid #f26722;border-radius:30px;box-shadow:0 6px 22px #0b193044;padding:11px 17px;z-index:25;min-height:48px;font-weight:750;display:flex;align-items:center;gap:9px}
+#missionLauncher .chat-dot{width:10px;height:10px;background:#f26722;border-radius:50%;display:inline-block}
+#missionChat{position:fixed;inset-inline-end:18px;bottom:76px;z-index:26;width:min(385px,calc(100vw - 30px));max-height:min(650px,calc(100dvh - 100px));display:flex;flex-direction:column;background:white;border:1px solid #c0d0df;border-radius:18px;box-shadow:0 14px 46px #07182d40;overflow:hidden}
+#missionChat[hidden]{display:none!important}
+.chat-header{padding:14px 16px;background:#0b1930;color:white;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chat-header strong{font-size:17px;letter-spacing:.04em}.chat-header small{display:block;color:#ffc195;font-size:12px;margin-top:2px}.chat-close{background:transparent;color:white;border:1px solid #718398;border-radius:8px;padding:4px 9px;min-height:36px;min-width:36px}
+.chat-note{padding:10px 14px;background:#f3f7fa;color:#41576c;font-size:13px;line-height:1.35}
+.chat-log{padding:12px 14px;overflow:auto;min-height:115px;max-height:265px}.chat-bubble{padding:11px 12px;border-radius:12px;background:#eef3f7;color:#0b1930;font-size:14px;line-height:1.45;max-width:95%;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}.chat-bubble.user{background:#dbe8f2;margin-inline-start:auto}.chat-bubble a{display:block;color:#184a75;margin-top:8px;font-weight:750;text-decoration:underline}
+.chat-options{padding:0 14px 10px;display:flex;flex-wrap:wrap;gap:6px}.chat-options button{min-height:40px;font-size:13px;padding:6px 10px;background:white;color:#102944;border:1px solid #b8c9d6;border-radius:8px;text-align:start}.chat-options button:hover{border-color:#f26722}
+#missionChatForm{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid #dce6ee}#missionChatForm input{width:100%;min-width:0;margin:0;font-size:14px;padding:8px;min-height:40px}#missionChatForm button{padding:7px 10px;min-height:40px;font-size:14px}
+.chat-clear{background:none;color:#52657a;min-height:32px;font-size:12px;padding:3px 12px;text-decoration:underline;align-self:flex-start}
+@media(max-width:500px){#missionChat{bottom:70px;max-height:calc(100dvh - 86px)}#missionLauncher{bottom:12px;inset-inline-end:12px}.chat-log{max-height:190px}.chat-options button{flex:1 1 43%}}
+
+
+.urgent-chat-direct{margin:8px 0 18px;min-height:44px;background:#0b1930;border:2px solid #0b1930;color:#fff;font-weight:750}.urgent-chat-direct:hover{background:#203b56}
 </style></head><body><a class="skip" href="#view" onclick="event.preventDefault();document.getElementById('view').focus()">Skip to content</a>
 <div class="languagebar"><label for="languagePicker" id="languageLabel">Language</label><select id="languagePicker"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="tl">Tagalog</option><option value="vi">Tiếng Việt</option><option value="ar">العربية</option></select></div>
 <header><a class="brand" href="#home"><img id="brandArt" alt="Space City Homes logo featuring a modern home and skyline"><div><strong>SPACE CITY <span>HOMES</span></strong><small>Your Home. Our Mission.</small></div></a><nav aria-label="Main navigation"><a href="#home">Home</a><a href="#services">Services</a><a href="#areas">Service areas</a><a href="#about">Our mission</a><a href="#request" class="navcta">Request service</a><a href="#urgent" class="navurgent">Urgent Repair Help</a></nav><a class="business-phone" href="tel:+18323849168" aria-label="Call Space City Homes (832) 384-9168"><span>Call Space City Homes</span><strong>(832) 384-9168</strong></a></header>
@@ -147,7 +162,7 @@ let b=branches[+route.slice(-1)];content=`<main><a class="back" href="#services"
 content=`<main class="formwrap"><div class="urgent-heading">Urgent Repair Help</div><h1>Urgent home repair</h1>
 <p class="urgent-alert">If you are in immediate danger or if this is an emergency, please dial 911.</p>
 <p>Need a time-sensitive home repair? Check your ZIP and service.</p>
-<div class="notices">Review only. This form does not send alerts, place automatic calls or connect contractors.</div><section class="urgent-contact" aria-label="Business contact"><p><b>Call Space City Homes</b></p><a href="tel:+18323849168" class="cta secondary urgent-call">(832) 384-9168</a><p class="help">General business line. Staffed 24/7 dispatch and response times are not yet available or guaranteed. If you need an urgent repair now, contact a qualified local professional directly.</p></section><form class="panel" id="urgentForm" autocomplete="off">
+<div class="notices">Review only. This form does not send alerts, place automatic calls or connect contractors.</div><section class="urgent-contact" aria-label="Business contact"><p><b>Call Space City Homes</b></p><a href="tel:+18323849168" class="cta secondary urgent-call">(832) 384-9168</a><p class="help">General business line. Staffed 24/7 dispatch and response times are not yet available or guaranteed. If you need an urgent repair now, contact a qualified local professional directly.</p></section><button type="button" class="urgent-chat-direct" data-mission-start="urgent">Chat about an urgent repair</button><form class="panel" id="urgentForm" autocomplete="off">
 <label for="urgentZip">ZIP code</label><input id="urgentZip" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" required>
 <label for="urgentService">Service</label><select required id="urgentService"><option value="">Select your service</option><option value="Plumbing">Plumbing</option><option value="HVAC">HVAC</option><option value="Roofing">Roofing</option><option value="Electrical">Electrical</option><option value="Garage door repair">Garage door repair</option><option value="Other urgent repair">Other urgent repair</option></select><label for="urgentDetails">Describe the urgent problem (optional)</label><textarea id="urgentDetails" maxlength="800" rows="3" placeholder="Example: water leaking under a sink"></textarea>
 <div class="actions"><button class="urgent-button" type="submit">Check urgent availability</button><a class="textlink" href="#request">Routine service request</a></div>
@@ -310,4 +325,62 @@ function translatePage(){
 }
 picker.addEventListener('change',()=>{lang=picker.value;try{localStorage.setItem('sch-language',lang)}catch{};translatePage();document.title="Space City Homes | "+(v.querySelector("h1")?.textContent||tr("Prototype"));});
 
-window.addEventListener('hashchange',render);render();</script></body></html>
+window.addEventListener('hashchange',render);render();</script><button id="missionLauncher" type="button" aria-expanded="false" aria-controls="missionChat"><span class="chat-dot" aria-hidden="true"></span><span>Chat with Mission Control</span></button>
+<section id="missionChat" aria-label="Mission Control chat preview" hidden>
+ <div class="chat-header"><div><strong>MISSION CONTROL</strong><small>Guided chat preview</small></div><button id="chatClose" class="chat-close" type="button" aria-label="Close chat">×</button></div>
+ <div class="chat-note">English review demo. Use fictional information; nothing is transmitted or retained after closing this page. Live AI is not connected.</div>
+ <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Chat messages"><div class="chat-bubble">Welcome to Space City Homes. How can I help with your home today?</div></div>
+ <div class="chat-options" id="chatOptions">
+  <button type="button" data-chat="urgent">Urgent repair</button>
+  <button type="button" data-chat="request">Request service</button>
+  <button type="button" data-chat="coverage">Check ZIP coverage</button>
+  <button type="button" data-chat="services">Browse services</button>
+  <button type="button" data-chat="partner">Join Our Network</button>
+  <button type="button" data-chat="human">Contact a human</button>
+ </div>
+ <form id="missionChatForm" autocomplete="off"><input id="missionChatInput" aria-label="Ask a question" placeholder="Ask a question (fictional)" maxlength="300"><button type="submit">Send</button></form>
+ <button type="button" class="chat-clear" id="chatClear">Clear chat</button>
+</section>
+<script>
+const missionAnswers={
+danger:{text:'If you are in immediate danger or if this is an emergency, please dial 911. Do not wait for a website response. Our service is not available for emergency dispatch.',link:'#urgent',label:'Urgent Repair Help'},
+water:{text:'If you can safely reach your main water shutoff, turn off the water. Stay clear of wet electrical equipment. If you are in immediate danger or if this is an emergency, please dial 911. Contact a licensed local plumber directly if you need repair now. What is your five-digit ZIP code? No email, address or photos are needed to check.',link:'#urgent',label:'Urgent Repair Help'},
+urgentzip:{text:'No verified on-call 24/7 contractor is available to display in this preview. Nothing has been sent. If you need a time-sensitive repair now, contact a qualified local professional directly. You can also call our general business line from the urgent repair page, but staffed 24/7 response is not guaranteed.',link:'#urgent',label:'Urgent Repair Help'},
+urgent:{text:'For urgent home repairs, choose one service and enter your ZIP. No contractor has been confirmed yet. If you need help now, contact a qualified local repair professional directly. If you are in immediate danger or if this is an emergency, please dial 911. What is your five-digit ZIP code?',link:'#urgent',label:'Urgent Repair Help'},
+request:{text:'Choose your primary service, add any other trades you need, and enter your ZIP and project details. You can select optional project files. This review does not submit your information.',link:'#request',label:'Request service'},
+coverage:{text:'We are planning coverage in Houston and the greater Houston area. Enter your ZIP or select a city; contractor coverage must be confirmed before any referral.',link:'#areas',label:'Service areas'},
+services:{text:'Explore plumbing, HVAC, roofing, remodeling, outdoor living, property care, home technology and other home-service divisions. Select multiple services in a routine request.',link:'#services',label:'Browse services'},
+partner:{text:'Independent home-service professionals can review our network application. Licensing where required, insurance, coverage, availability and written terms must be verified before referrals.',link:'#partner-apply',label:'Join Our Network'},
+human:{text:'Contact the business at (832) 384-9168 or info@spacecityhomes.net. This is a general contact line, not 24/7 dispatch. Response times are not guaranteed.',link:'#contact',label:'Contact'},
+price:{text:'Independent contractors will provide their own estimates. We do not quote a repair price or guarantee availability. You can review the request process here.',link:'#request',label:'Request service'},
+fallback:{text:'I can help you explore services, check a ZIP, review urgent repair options or find our contact details. Choose an option below. Live AI is not connected.',link:'#services',label:'Browse services'}
+};
+function missionClassify(input){
+ const x=String(input).toLowerCase();
+ if(/(\b911\b|gas leak|gas smell|smell gas|house fire|on fire|fire in|smoke in|smoke coming|electrocut|electric shock|danger|life.threat|sparks|incendio|peligro|incendie|fuite de gaz|sunog|cháy|حريق|خطر)/i.test(x))return 'danger';
+ if(/(burst pipe|busted pipe|pipes? busted|pipe burst|water everywhere|water spew|water spraying|toilet overflow|toilet leaking|flooding in my house)/i.test(x))return 'water';
+ if(/(urgent|emergency|flood|no heat|leak|emergencia|urgente|urgence|agaran|khẩn cấp|عاجل)/i.test(x))return 'urgent';
+ if(/(contractor|partner|join|license|insurance|contratista|partenaire|kontratista|nhà thầu|مقاول)/i.test(x))return 'partner';
+ if(/(price|cost|quote|estimate|fee|precio|prix|magkano|giá|سعر)/i.test(x))return 'price';
+ if(/(zip|coverage|houston|city|area|código postal|code postal|mã zip|رمز بريدي)/i.test(x))return 'coverage';
+ if(/(call|phone|human|contact|email|person|teléfono|appeler|tawag|gọi|اتصل)/i.test(x))return 'human';
+ if(/(plumb|hvac|roof|pool|tree|drywall|floor|garage|repair|remodel|landscap|install|service|servicio|répar|serbisyo|dịch vụ|خدمة)/i.test(x))return 'request';
+ return 'fallback';
+}
+(function initMissionControl(){
+ const panel=document.getElementById('missionChat'), launcher=document.getElementById('missionLauncher'), log=document.getElementById('chatLog'), input=document.getElementById('missionChatInput');
+ function openChat(){panel.hidden=false;launcher.setAttribute('aria-expanded','true');input.focus()}
+ function closeChat(){panel.hidden=true;launcher.setAttribute('aria-expanded','false');launcher.focus()}
+ function msg(body,isUser,link,label){const e=document.createElement('div');e.className='chat-bubble'+(isUser?' user':'');e.textContent=body;if(link){const a=document.createElement('a');a.href=link;a.textContent=label;a.addEventListener('click',closeChat);e.appendChild(a)}log.appendChild(e);while(log.children.length>24)log.firstElementChild.remove();log.scrollTop=log.scrollHeight}
+ let awaitingUrgentZip=false;
+ function answer(key){awaitingUrgentZip=(key==='water'||key==='urgent');const a=missionAnswers[key]||missionAnswers.fallback;msg(tr(a.text),false,a.link,tr(a.label));}
+ launcher.addEventListener('click',()=>panel.hidden?openChat():closeChat());
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-mission-start]');if(!b)return;openChat();msg('Tell me what happened. I can guide you to the urgent repair page. If there is immediate danger, dial 911.',false);});
+
+ document.getElementById('chatClose').addEventListener('click',closeChat);
+ document.getElementById('chatOptions').addEventListener('click',e=>{const b=e.target.closest('button[data-chat]');if(!b)return;msg(b.textContent,true);answer(b.dataset.chat)});
+ document.getElementById('missionChatForm').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;msg(q,true);const intent=missionClassify(q);answer(intent==='danger'?'danger':(awaitingUrgentZip&&/^\d{5}$/.test(q)?'urgentzip':intent));input.value='';input.focus()});
+ document.getElementById('chatClear').addEventListener('click',()=>{awaitingUrgentZip=false;input.value='';log.replaceChildren();msg(tr('Welcome to Space City Homes. How can I help with your home today?'),false)});
+ panel.addEventListener('keydown',e=>{if(e.key==='Escape')closeChat()});
+})();
+</script></body></html>
