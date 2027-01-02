@@ -8,7 +8,7 @@ const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll(
 const styles = source.match(/<style>([\s\S]*?)<\/style>/)?.[1];
 const citySelect = source.match(/<select id="city">([\s\S]*?)<\/select>/)?.[1];
 const communities = [...(citySelect||'').matchAll(/<option>([^<]+)<\/option>/g)].map(m=>m[1]);
-const items = [...source.matchAll(/<article class="card" id="([a-z-]+)">([\s\S]*?)<\/article>/g)].map(m=>({id:m[1],body:m[2],title:m[2].match(/<h2>([^<]+)<\/h2>/)?.[1]}));
+const items = [...source.matchAll(/<article class="card" id="([a-z-]+)">([\s\S]*?)<\/article>/g)].map(m=>({id:m[1],body:m[2].replaceAll('href="#city"','href="/services/#city"'),title:m[2].match(/<h2>([^<]+)<\/h2>/)?.[1]}));
 if(!styles || communities.length!==79 || items.length!==19 || priority.length!==44 || priority.some(c=>!communities.includes(c)) || items.some(x=>!x.title) || new Set(priority.map(slug)).size!==44) throw Error('Directory source changed; verify market list and trade data.');
 const dry = process.argv.includes('--dry-run');
 const paths = new Set();
